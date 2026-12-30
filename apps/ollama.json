@@ -1,0 +1,7 @@
+{
+  "appName": "ollama",
+  "repoURL": "https://github.com/seojelee9999/homelab-argocd.git",
+  "targetRevision": "main",
+  "manifest_path": "workloads/ollama",
+  "namespace": "ollama"
+}
