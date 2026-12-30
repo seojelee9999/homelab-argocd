@@ -12,6 +12,7 @@ configMapGenerator:
     literals:
       - WEBUI_URL=https://chat.akibaha.shop
       - OLLAMA_BASE_URL=http://ollama.ollama.svc.cluster.local:11434
+      - OLLAMA_MODEL=qewn3:8b
       - ENABLE_OLLAMA_API=true
       - ENABLE_OPENAI_API=false
       - WEBUI_AUTH=true
