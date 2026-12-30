@@ -3,7 +3,6 @@ kind: Kustomization
 namespace: open-webui
 resources:
   - namespace.yaml
-  - external-secret.yaml
   - pvc.yaml
   - deployment.yaml
   - service.yaml
@@ -16,7 +15,9 @@ configMapGenerator:
       - ENABLE_OLLAMA_API=true
       - ENABLE_OPENAI_API=false
       - WEBUI_AUTH=true
+      - ENABLE_LOGIN_FORM=true
       - ENABLE_SIGNUP=false
+      - WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key
       - ENABLE_PERSISTENT_CONFIG=false
       - WEBUI_SESSION_COOKIE_SECURE=true
       - WEBUI_SESSION_COOKIE_SAME_SITE=lax

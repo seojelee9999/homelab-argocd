@@ -23,8 +23,6 @@ spec:
           envFrom:
             - configMapRef:
                 name: open-webui-config
-            - secretRef:
-                name: open-webui
           ports:
             - name: http
               containerPort: 8080
