@@ -37,6 +37,16 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    - name: open-webui
+      protocol: HTTP
+      port: 80
+      hostname: chat.akibaha.shop
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: open-webui
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute

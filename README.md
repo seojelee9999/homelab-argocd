@@ -14,6 +14,9 @@ Portfolio(BookStack)의 `https://akibaha.shop/portfolio/` 등록 및 배포 준�
 Dify용 Llama 모델 서버의 `worker-03` 배치, tolerations 및 연결 설정은
 [Ollama 배포 안내](docs/ollama.md)를 참고한다.
 
+Open WebUI의 `https://chat.akibaha.shop/` 배포와 관리자 Secret 준비 사항은
+[Open WebUI 배포 안내](docs/open-webui.md)를 참고한다.
+
 컨트롤 플레인에서 ESO용 AWS 키 Secret을 등록하는 플레이북은 별도
 `~/ansible` 저장소의 `register-aws-credentials.yml`이며,
 사용법은 같은 저장소의 `AWS_ESO_SECRET.md`를 참고한다.

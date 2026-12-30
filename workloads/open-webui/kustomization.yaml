@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: open-webui
+resources:
+  - namespace.yaml
+  - external-secret.yaml
+  - pvc.yaml
+  - deployment.yaml
+  - service.yaml
+  - httproute.yaml
+configMapGenerator:
+  - name: open-webui-config
+    literals:
+      - WEBUI_URL=https://chat.akibaha.shop
+      - OLLAMA_BASE_URL=http://ollama.ollama.svc.cluster.local:11434
+      - ENABLE_OLLAMA_API=true
+      - ENABLE_OPENAI_API=false
+      - WEBUI_AUTH=true
+      - ENABLE_SIGNUP=false
+      - ENABLE_PERSISTENT_CONFIG=false
+      - WEBUI_SESSION_COOKIE_SECURE=true
+      - WEBUI_SESSION_COOKIE_SAME_SITE=lax
+      - UVICORN_WORKERS=1
+images:
+  - name: ghcr.io/open-webui/open-webui
+    newTag: v0.14.3
