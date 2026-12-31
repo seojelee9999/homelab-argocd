@@ -17,6 +17,9 @@ Dify용 Llama 모델 서버의 `worker-03` 배치, tolerations 및 연결 설정
 Open WebUI의 `https://chat.akibaha.shop/` 배포와 첫 관리자 계정 생성 방법은
 [Open WebUI 배포 안내](docs/open-webui.md)를 참고한다.
 
+Jenkins의 Helm values 구성, 배포 및 초기 로그인 방법은
+[Jenkins 배포 안내](docs/jenkins.md)를 참고한다.
+
 컨트롤 플레인에서 ESO용 AWS 키 Secret을 등록하는 플레이북은 별도
 `~/ansible` 저장소의 `register-aws-credentials.yml`이며,
 사용법은 같은 저장소의 `AWS_ESO_SECRET.md`를 참고한다.

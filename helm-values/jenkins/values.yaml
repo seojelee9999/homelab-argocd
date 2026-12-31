@@ -1,0 +1,37 @@
+# Chart defaults supply the base plugins; add GitHub webhook support below.
+controller:
+  admin:
+    username: admin
+    createSecret: true
+  serviceType: ClusterIP
+  numExecutors: 0
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+  jenkinsUrl: "https://jenkins.akibaha.shop/"
+  servicePort: 8080
+  additionalPlugins:
+    - github:1.48.0
+  ingress:
+    enabled: false
+
+# Builds run in temporary Kubernetes agent pods.
+agent:
+  enabled: true
+  resources:
+    requests:
+      cpu: 500m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 2Gi
+
+persistence:
+  enabled: true
+  storageClass: longhorn
+  accessMode: ReadWriteOnce
+  size: 20Gi
