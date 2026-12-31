@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1010" viewBox="0 0 1200 1010" role="img" aria-labelledby="title desc">
+<title id="title">Homelab architecture</title><desc id="desc">Requests travel from browser through Cloudflare and cloudflared to a ClusterIP Envoy Gateway. HTTPRoutes lead to application services. Shared infrastructure provides secrets, persistent storage, metrics and logs. Configuration diagram, not live status.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#58c9bb" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1200" height="1010" rx="0" fill="#0d1725"/>
+<text x="44" y="46" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="13" font-weight="700">HOMELAB / INFRASTRUCTURE</text>
+<text x="44" y="91" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="34" font-weight="600">One cluster. A shared way to run apps.</text>
+<text x="44" y="122" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="17" font-weight="400">Traffic, workloads and the services behind them</text>
+<text x="44" y="173" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">01  /  PUBLIC EDGE</text>
+<rect x="44" y="192" width="260" height="119" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="64" y="221" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">CLIENT</text>
+<text x="64" y="251" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">Browser</text>
+<text x="64" y="278" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">HTTPS request</text>
+<rect x="360" y="192" width="310" height="119" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="380" y="221" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">EDGE</text>
+<text x="380" y="251" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">Cloudflare</text>
+<text x="380" y="278" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Public hostname / TLS termination</text>
+<path d="M304 251 H360" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="718" y="233" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="19" font-weight="600">akibaha.shop</text>
+<text x="718" y="262" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="17" font-weight="400">chat.akibaha.shop</text>
+<text x="718" y="287" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="17" font-weight="400">jenkins.akibaha.shop</text>
+<rect x="28" y="351" width="1144" height="612" rx="20" fill="#101e30" stroke="#30445c"/>
+<text x="50" y="384" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">02  /  KUBERNETES CLUSTER</text>
+<rect x="50" y="409" width="300" height="140" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="70" y="438" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">CONNECTOR</text>
+<text x="70" y="468" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">cloudflared</text>
+<text x="70" y="495" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Outbound tunnel connection</text>
+<text x="70" y="518" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Origin: internal Envoy Service</text>
+<rect x="430" y="409" width="720" height="140" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="450" y="438" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">ROUTING</text>
+<text x="450" y="468" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">Envoy Gateway</text>
+<text x="450" y="495" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">tunnel-gateway  /  ClusterIP  /  HTTP listeners</text>
+<text x="450" y="518" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">HTTPRoute matches host + path, then forwards to app Services</text>
+<path d="M515 311 V332 H330 V395 H200 V409" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M350 478 H430" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="365" y="464" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="400">HTTP</text>
+<rect x="50" y="598" width="348" height="146" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="70" y="627" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">APPLICATIONS</text>
+<text x="70" y="657" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">Diet / Schedule / Portfolio</text>
+<text x="70" y="684" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">/diet-app/    /plan/    /portfolio/</text>
+<text x="70" y="707" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Services + app-owned resources</text>
+<rect x="424" y="598" width="352" height="146" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="444" y="627" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">LOCAL AI</text>
+<text x="444" y="657" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">Open WebUI → Ollama</text>
+<text x="444" y="684" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">chat.akibaha.shop</text>
+<text x="444" y="707" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Internal model API / AI node selector</text>
+<rect x="802" y="598" width="348" height="146" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="822" y="627" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">OPERATIONS</text>
+<text x="822" y="657" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">Grafana / Argo CD / Jenkins</text>
+<text x="822" y="684" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">/grafana/    /argocd/</text>
+<text x="822" y="707" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">jenkins.akibaha.shop</text>
+<path d="M790 549 V573 H224 V598" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M790 573 H600 V598" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M790 573 H976 V598" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="50" y="786" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">03  /  SHARED PLATFORM</text>
+<rect x="50" y="804" width="348" height="132" rx="14" fill="#152438"/>
+<text x="70" y="837" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="20" font-weight="600">Secrets</text>
+<text x="70" y="866" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">AWS SSM → External Secrets</text>
+<text x="70" y="890" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">→ Kubernetes Secrets</text>
+<text x="70" y="916" fill="#7d94ad" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="13" font-weight="400">Credentials bootstrapped separately</text>
+<rect x="424" y="804" width="352" height="132" rx="14" fill="#152438"/>
+<text x="444" y="837" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="20" font-weight="600">Persistent storage</text>
+<text x="444" y="866" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Longhorn → PVCs</text>
+<text x="444" y="890" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">DB class: 2 replicas / Retain</text>
+<text x="444" y="916" fill="#7d94ad" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="13" font-weight="400">Volume replication ≠ database backup</text>
+<rect x="802" y="804" width="348" height="132" rx="14" fill="#152438"/>
+<text x="822" y="837" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="20" font-weight="600">Observability</text>
+<text x="822" y="866" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Prometheus / Grafana</text>
+<text x="822" y="890" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Alloy → Loki</text>
+<text x="822" y="916" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Alertmanager → Discord</text>
+<text x="44" y="990" fill="#7d94ad" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="400">SOURCE  /  Repository manifests &amp; deployment notes · Configuration view, not live status</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+<title id="title">GitOps deployment flow</title><desc id="desc">Ansible bootstraps Argo CD and the root Application outside this repository. Root watches argocd. The ApplicationSet reads apps JSON and creates Applications which sync their target repository paths. Direct infrastructure Applications are declared alongside the ApplicationSet. The cluster-resources watcher is not declared here.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#58c9bb" stroke-width="1.5"/></marker></defs>
+<rect x="0" y="0" width="1200" height="800" rx="0" fill="#0d1725"/>
+<text x="44" y="46" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="13" font-weight="700">HOMELAB / DELIVERY</text>
+<text x="44" y="91" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="32" font-weight="600">From a Git declaration to a running workload.</text>
+<text x="44" y="122" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="17" font-weight="400">Application registration and workload configuration have separate owners.</text>
+<rect x="44" y="156" width="1112" height="62" rx="14" fill="#1c2e42"/>
+<text x="64" y="182" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">BOOTSTRAP · OUTSIDE THIS REPOSITORY</text>
+<text x="64" y="204" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Ansible installs Argo CD and creates homelab-root. No bootstrap manifest is included here.</text>
+<rect x="44" y="265" width="260" height="139" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="64" y="294" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">ENTRY POINT</text>
+<text x="64" y="324" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">homelab-root</text>
+<text x="64" y="351" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Watches this repository</text>
+<text x="64" y="374" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Path: argocd/</text>
+<rect x="380" y="265" width="340" height="139" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="400" y="294" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">TEMPLATE</text>
+<text x="400" y="324" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">ApplicationSet</text>
+<text x="400" y="351" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">homelab-apps</text>
+<text x="400" y="374" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Git files generator: apps/*.json</text>
+<rect x="800" y="265" width="356" height="139" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="820" y="294" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">APP CATALOG</text>
+<text x="820" y="324" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">apps/*.json</text>
+<text x="820" y="351" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Repository / revision / path</text>
+<text x="820" y="374" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Destination namespace</text>
+<path d="M174 218 V265" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" stroke-dasharray="6 6"/>
+<path d="M304 334 H380" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M800 334 H720" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M550 404 V456" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="380" y="456" width="340" height="146" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="400" y="485" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">GENERATED</text>
+<text x="400" y="515" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">App Applications</text>
+<text x="400" y="542" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">diet-app · schedule · portfolio</text>
+<text x="400" y="565" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">ollama · open-webui</text>
+<rect x="800" y="456" width="356" height="146" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="820" y="485" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">DESIRED STATE</text>
+<text x="820" y="515" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">Target manifests</text>
+<text x="820" y="542" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">External repos: deploy/</text>
+<text x="820" y="565" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">This repo: workloads/*</text>
+<path d="M720 529 H800" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="736" y="511" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="400">reads</text>
+<rect x="44" y="456" width="260" height="146" rx="14" fill="#152438" stroke="#30445c"/>
+<text x="64" y="485" fill="#58c9bb" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="700">DIRECT DECLARATIONS</text>
+<text x="64" y="515" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="22" font-weight="600">Infrastructure apps</text>
+<text x="64" y="542" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Envoy Gateway / ESO</text>
+<text x="64" y="565" fill="#adbed2" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="15" font-weight="400">Gateway routes / Jenkins</text>
+<path d="M174 404 V456" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="380" y="660" width="776" height="90" rx="14" fill="#183b3c" stroke="#397d77"/>
+<text x="404" y="694" fill="#edf3fa" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="24" font-weight="600">Kubernetes namespaces</text>
+<text x="404" y="723" fill="#9ee0d4" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="17" font-weight="400">Automatic sync  ·  prune  ·  self-heal</text>
+<path d="M978 602 V660" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M174 602 V705 H380" fill="none" stroke="#58c9bb" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="44" y="786" fill="#7d94ad" font-family="Ubuntu, DejaVu Sans, sans-serif" font-size="12" font-weight="400">SCOPE  /  cluster-resources/ manifests exist; the Application watching that path is not declared in argocd/.</text>
+</svg>
