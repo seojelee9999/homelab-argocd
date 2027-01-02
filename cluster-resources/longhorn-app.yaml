@@ -18,8 +18,25 @@ spec:
       values: |
         persistence:
           defaultClass: true
+
         preUpgradeChecker:
           jobEnabled: false
+
+        longhornManager:
+          nodeSelector:
+            kubernetes.io/arch: amd64
+
+        longhornDriver:
+          nodeSelector:
+            kubernetes.io/arch: amd64
+
+        longhornUI:
+          nodeSelector:
+            kubernetes.io/arch: amd64
+
+        defaultSettings:
+          systemManagedComponentsNodeSelector: "kubernetes.io/arch:amd64"
+
   destination:
     server: https://kubernetes.default.svc
     namespace: longhorn-system
